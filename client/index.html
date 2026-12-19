@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Read Between · News</title>
+    <link rel="stylesheet" href="news.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34">
+          <rect width="34" height="34" rx="8" fill="#344dc5" />
+          <path stroke="white" stroke-width="3" d="M7 10h20M7 24h14" />
+          <path stroke="#ffde78" stroke-width="4" d="M7 17h20" /></svg
+        >Read Between
+      </div>
+      <button id="method">How it works</button>
+    </header>
+    <main>
+      <section id="intro">
+        <div>
+          <h1>Behind the <em>headline</em></h1>
+          <p>Read the story, check financial ties and compare how other publishers covered it.</p>
+        </div>
+        <svg class="art" viewBox="0 0 310 220" aria-hidden="true">
+          <defs>
+            <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+              <circle r="1" cx="2" cy="2" fill="#344dc5" />
+            </pattern>
+          </defs>
+          <ellipse rx="110" ry="38" cx="158" cy="176" fill="url(#dots)" opacity=".55" />
+          <g stroke="#233465" stroke-width="2" stroke-linejoin="round">
+            <g transform="rotate(-11 145 110) skewX(-5)">
+              <rect x="80" y="37" width="155" height="160" fill="#4862d7" />
+              <rect x="73" y="30" width="155" height="160" fill="#dbe2ff" />
+              <rect x="66" y="23" width="155" height="160" fill="#fffefa" />
+              <path stroke-width="8" d="M81 43h95" />
+              <path
+                d="M81 56h125M81 61h125M81 74h56M81 82h56M81 90h48M81 98h56M81 106h56M81 119h125M81 127h125M81 135h125M81 143h109M81 156h125M81 164h85"
+              />
+              <path stroke="#ffda61" stroke-width="10" d="M79 90h53M79 135h107" />
+              <path d="M81 90h48M81 135h103" />
+              <path fill="#c4d0ff" d="M149 73h57v33h-57z" />
+              <path fill="#536ce0" d="m149 106 18-20 12 10 10-7 17 17z" />
+            </g>
+            <path d="m232 145 47 41q6 9-6 13l-48-46" fill="#344dc5" stroke-width="4" />
+            <circle cx="200" cy="121" r="46" fill="#344dc5" />
+            <circle cx="198" cy="118" r="40" fill="#fffef9" />
+            <g transform="rotate(-11 198 118)">
+              <path stroke="#ffda61" stroke-width="15" d="M161 118h73" />
+              <path stroke-width="4" d="M169 104h57M163 118h69M169 132h46" />
+            </g>
+            <path d="M43 55 29 46M53 42l-6-16M253 67l18-12M259 79l19-1" />
+          </g>
+        </svg>
+      </section>
+      <section id="start">
+        <div class="search">
+          <div class="input">
+            <svg
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            ><input
+              id="links"
+              type="search"
+              aria-label="News link or event"
+              placeholder="Paste a news link or search an event"
+              maxlength="2000"
+            />
+          </div>
+          <button class="primary" id="collect">Check</button>
+        </div>
+        <div id="error" role="alert"></div>
+        <div id="tips">
+          <button id="googleDemo">Try Google · Counter-evidence</button
+          ><button id="hot">Try AP · UnitedHealthcare case</button
+          ><button id="sample">Try an example · GPT-5 launch</button>
+        </div>
+      </section>
+      <section id="report" hidden>
+        <div id="findbar">
+          <button id="searchAgain">Clear search</button
+          ><button id="toResults" hidden>Back to results</button>
+        </div>
+        <div id="split">
+          <div id="articleView" aria-live="polite"></div>
+          <section id="analysis" hidden>
+            <div class="rail">
+              <h2>This news</h2>
+              <nav aria-label="Article analysis" id="sections"></nav>
+            </div>
+            <div id="detail">
+              <section id="graph" aria-live="polite"></section>
+              <section id="reading" hidden></section>
+            </div>
+            <aside id="counterProof" hidden aria-live="polite"></aside>
+            <aside id="proof" aria-live="polite"></aside>
+          </section>
+          <section id="research" hidden></section>
+          <div id="coverage"></div>
+        </div>
+        <details id="otherFunds" hidden></details>
+      </section>
+    </main>
+    <footer><span>Read Between</span><small>English news · Personal use</small></footer>
+    <dialog id="modal">
+      <div class="bar">
+        <h2 id="heading"></h2>
+        <button onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <script src="profiles.js"></script>
+    <script src="ownership.js"></script>
+    <script src="app.js"></script>
+    <script src="relations.js"></script>
+    <script src="network.js"></script>
+    <script src="counter.js"></script>
+    <script src="money.js"></script>
+  </body>
+</html>
