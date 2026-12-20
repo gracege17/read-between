@@ -197,7 +197,7 @@ function asQuery(text) {
     .filter((x) => x.length < 23 && !/^\d{4,}$/.test(x));
   return headlineQuery(words.join(' '));
 }
-async function story(url, topic = '', row = null) {
+async function story(url, topic = '', row = null, deep = false) {
   const n = ++epoch;
   $('links').value = url;
   openReport();
@@ -218,7 +218,7 @@ async function story(url, topic = '', row = null) {
     if (url === demoURL) s = { ...sampleNews, bylines: ['Dan Milmo'] };
   }
   if (n !== epoch) return;
-  s = prepareReport(s);
+  s = { ...prepareReport(s), deep };
   const host = newsHost(s.url);
   s.publisher =
     s.publisher || profile(host)?.name || mapped(host)?.name || labels[home(host)] || host;
@@ -323,7 +323,7 @@ function followStory(i) {
   const r = searchRows[i],
     q = $('keywords').value.trim();
   if (!originalSearch && !selected) originalSearch = q;
-  story(r.url, q, r);
+  story(r.url, q, r, $('liveAI').checked);
 }
 async function multiStory(urls) {
   const n = ++epoch;
@@ -358,7 +358,7 @@ async function multiStory(urls) {
       esc(r.description) +
       '</p><button>Read analysis</button>';
     $('pending' + i).querySelector('button').onclick = () => {
-      story(r.url);
+      story(r.url, '', null, $('liveAI').checked);
       $('toResults').hidden = false;
       $('toResults').onclick = () => {
         resetBack();
@@ -437,7 +437,7 @@ $('collect').onclick = () => {
         return;
       }
     }
-    story(u.href, other.slice(0, 150));
+    story(u.href, other.slice(0, 150), null, $('liveAI').checked);
   } catch {
     $('error').textContent = 'Check the public link and try again.';
   }
@@ -445,7 +445,7 @@ $('collect').onclick = () => {
 $('sample').onclick = () => {
   $('links').value = demoURL;
   originalSearch = '';
-  story(demoURL, 'OpenAI GPT-5 launch');
+  story(demoURL, 'OpenAI GPT-5 launch', null, $('liveAI').checked);
 };
 $('links').oninput = () => {
   $('error').textContent = '';
@@ -459,7 +459,7 @@ $('links').onkeydown = (e) => {
 $('method').onclick = () => {
   $('heading').textContent = 'What we check';
   $('content').innerHTML =
-    '<p>Counter-evidence tests alternative explanations against available statements and records. The Google settlement example also uses hand-selected primary documents.</p><p>We identify names in English articles and compare them with the publisher and byline. The map combines article disclosures, selected public announcements and federal awards.</p><p>For the first subject and publisher we also check public indexes. Choose another subject or author under the map to investigate a different pair. Open Learn more for source coverage, search results and limitations.</p><p>Names can refer to different people. A relationship cannot establish motive or payment for coverage.</p><p>Public pages are requested from publishers. Search terms go to news feeds and the selected names are sent to the listed registries. Do not submit private information.</p>';
+    '<p>Deep investigation runs two live web research passes on your local Codex account. Turn it off for quick checks. The source checker compares short passages with publicly accessible pages. Review each original before relying on the AI interpretation.</p><p>Counter-evidence tests alternative explanations against available statements and records. The Google settlement example also uses hand-selected primary documents.</p><p>We identify names in English articles and compare them with the publisher and byline. The map combines article disclosures, selected public announcements and federal awards.</p><p>For the first subject and publisher we also check public indexes. Choose another subject or author under the map to investigate a different pair. Open Learn more for source coverage, search results and limitations.</p><p>Names can refer to different people. A relationship cannot establish motive or payment for coverage.</p><p>Public pages are requested from publishers. Search terms go to news feeds and the selected names are sent to the listed registries. Do not submit private information.</p>';
   $('modal').showModal();
 };
 
@@ -468,10 +468,19 @@ $('hot').onclick = () => {
     'https://apnews.com/article/mangione-thompson-unitedhealthcare-ceo-killing-ee1e853f43af4cd3f3f21c3b84447299';
   $('collect').click();
 };
-if (typeof location !== 'undefined' && location.hash === '#ap-test') $('hot').click();
 
 $('googleDemo').onclick = () => {
   $('links').value = googleTest;
   $('collect').click();
 };
-if (typeof location !== 'undefined' && location.hash === '#google-test') $('googleDemo').click();
+$('liveAI').onchange = () => {
+  $('collect').textContent = $('liveAI').checked ? 'Investigate' : 'Check';
+  $('quota').textContent = $('liveAI').checked
+    ? 'Uses Codex quota. Public URL and excerpts go to AI search.'
+    : 'Article and registry checks only. No AI search.';
+};
+if (['#ap-test', '#google-test'].includes(location.hash)) {
+  $('liveAI').checked = false;
+  $('liveAI').onchange();
+  $(location.hash === '#ap-test' ? 'hot' : 'googleDemo').click();
+}

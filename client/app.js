@@ -19,7 +19,8 @@ function showAnalysis(s) {
     'Roles & affiliations',
     'Story outline',
     'Financial ties',
-    'Counter-evidence',
+    googleEvent(s) ? 'Reviewed evidence' : 'Article checks',
+    'AI investigation',
   ];
   const subjects = s.subjects || [],
     notes = s.notes || {};
@@ -30,7 +31,7 @@ function showAnalysis(s) {
     'Selected passages from the beginning, middle and end of the available text.',
   ];
   const sets = [[], notes.claims || [], notes.affiliations || [], notes.outline || []];
-  $('sections').innerHTML = [5, 4, 0, 1, 2, 3]
+  $('sections').innerHTML = [6, 5, 4, 0, 1, 2, 3]
     .map((i) => '<button aria-pressed="false" data-tab="' + i + '">' + sections[i] + '</button>')
     .join('');
   function view(i) {
@@ -38,13 +39,14 @@ function showAnalysis(s) {
       .querySelectorAll('button')
       .forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.tab) === i));
     $('graph').hidden = i !== 4;
-    $('reading').hidden = i === 4;
-    $('analysis').classList.toggle('explore', i === 4 || i === 5);
+    $('reading').hidden = i === 4 || i === 6;
+    $('liveReport').hidden = $('liveProof').hidden = i !== 6;
+    $('analysis').classList.toggle('explore', i >= 4);
     $('proof').hidden = i !== 4;
     $('research').hidden = i !== 4;
     $('counterProof').hidden = i !== 5;
     if (i === 5) return renderCounter(s);
-    if (i === 4) return;
+    if (i === 4 || i === 6) return;
     const rows =
       i === 0
         ? subjects.map(
@@ -78,5 +80,7 @@ function showAnalysis(s) {
   $('sections')
     .querySelectorAll('button')
     .forEach((b) => (b.onclick = () => view(Number(b.dataset.tab))));
-  view(googleEvent(s) ? 5 : 4);
+  deepPanel(s);
+  view(s.deep ? 6 : googleEvent(s) ? 5 : 4);
+  if (s.deep) beginDeep(s);
 }

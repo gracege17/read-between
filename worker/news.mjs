@@ -41,7 +41,7 @@ const plain = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 const pick = (s, re) => plain(s.match(re)?.[1]);
-function publicURL(raw) {
+export function publicURL(raw) {
   const u = new URL(raw);
   if (
     !['https:', 'http:'].includes(u.protocol) ||
@@ -196,7 +196,7 @@ export function wireCopy(html, id, original, copy) {
   const people = inspectParties({ ...data, authors, paragraphs });
   return { ...data, ...people, notes: readingNotes(paragraphs, people.subjects) };
 }
-async function read(raw) {
+export async function read(raw) {
   const u = publicURL(raw);
   try {
     return await directRead(raw);

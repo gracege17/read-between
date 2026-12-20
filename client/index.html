@@ -21,7 +21,10 @@
       <section id="intro">
         <div>
           <h1>Behind the <em>headline</em></h1>
-          <p>Read the story, check financial ties and compare how other publishers covered it.</p>
+          <p>
+            Trace a story to its sources, follow financial links and look for evidence that
+            challenges the first explanation.
+          </p>
         </div>
         <svg class="art" viewBox="0 0 310 220" aria-hidden="true">
           <defs>
@@ -76,11 +79,15 @@
               maxlength="2000"
             />
           </div>
-          <button class="primary" id="collect">Check</button>
+          <button class="primary" id="collect">Investigate</button>
+        </div>
+        <div class="aiChoice">
+          <label><input id="liveAI" type="checkbox" checked /> Deep investigation</label
+          ><small id="quota">Uses Codex quota. Public URL and excerpts go to AI search.</small>
         </div>
         <div id="error" role="alert"></div>
         <div id="tips">
-          <button id="googleDemo">Try Google · Counter-evidence</button
+          <button id="googleDemo">Google · FTC settlement</button
           ><button id="hot">Try AP · UnitedHealthcare case</button
           ><button id="sample">Try an example · GPT-5 launch</button>
         </div>
@@ -99,8 +106,10 @@
             </div>
             <div id="detail">
               <section id="graph" aria-live="polite"></section>
+              <section id="liveReport" hidden></section>
               <section id="reading" hidden></section>
             </div>
+            <aside id="liveProof" hidden></aside>
             <aside id="counterProof" hidden aria-live="polite"></aside>
             <aside id="proof" aria-live="polite"></aside>
           </section>
@@ -124,6 +133,7 @@
     <script src="relations.js"></script>
     <script src="network.js"></script>
     <script src="counter.js"></script>
+    <script src="deep.js"></script>
     <script src="money.js"></script>
   </body>
 </html>

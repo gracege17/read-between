@@ -694,3 +694,124 @@ select {
     flex-direction: column;
   }
 }
+.aiChoice,
+.liveTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.aiChoice {
+  margin: 12px 2px 0;
+}
+.aiChoice label {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+.aiChoice input {
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+.liveTop h2 {
+  margin: 0;
+}
+.liveTop button {
+  font-size: 14px;
+}
+.track {
+  display: flex;
+  gap: 5px;
+  margin: 14px 0;
+}
+.track i {
+  background: #e0e5f4;
+  height: 5px;
+  flex: 1;
+  border-radius: 4px;
+}
+.track i.lit {
+  background: var(--blue);
+}
+#deepStatus,
+#queries,
+#trace {
+  font-size: 14px;
+}
+#queries {
+  max-height: 180px;
+  overflow: auto;
+  padding-left: 24px;
+}
+#trace {
+  margin-top: 12px;
+}
+#liveProof {
+  background: #f6f8ff;
+  padding: 22px;
+  border-left: 1px solid var(--line);
+  font-size: 15px;
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+#liveProof h4,
+.inlineProof h4 {
+  margin: 20px 0 4px;
+}
+.verify {
+  background: #fff2d4;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-top: 16px;
+}
+.verify.matched {
+  background: #ddf4e9;
+  color: #126140;
+}
+.livePass {
+  padding: 15px 0;
+}
+.livePass .claim {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 6px;
+  color: #35405d;
+}
+.deepPath {
+  display: grid;
+  text-align: center;
+  margin: 18px 0;
+  gap: 4px;
+}
+.deepPath b {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px;
+}
+@media (max-width: 820px) {
+  #analysis:has(#liveReport .counterRow) #liveProof {
+    display: none;
+  }
+  .aiChoice small {
+    font-size: 12px;
+  }
+  .aiChoice {
+    gap: 3px;
+  }
+}
+@media (max-width: 500px) {
+  #tips {
+    gap: 6px;
+  }
+  .search .primary {
+    padding: 10px;
+    font-size: 14px;
+  }
+}

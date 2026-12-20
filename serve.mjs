@@ -1,4 +1,5 @@
 import './scripts/build.mjs';
+import { deepRequest } from './server/investigate.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import { execFile } from 'node:child_process';
@@ -11,6 +12,7 @@ const srv = http.createServer(async (req, res) => {
     const url = 'http://' + req.headers.host + req.url;
     if (req.method === 'POST' && req.headers.origin !== new URL(url).origin)
       return res.writeHead(403).end();
+    if (req.url === '/api/investigate') return await deepRequest(req, res);
     const response = await app.fetch(
       new Request(url, {
         method: req.method,

@@ -1,5 +1,6 @@
 let investigation;
 function stopResearch() {
+  stopDeep();
   investigation?.worker?.terminate();
   investigation = null;
   $('research').hidden = true;
