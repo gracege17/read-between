@@ -95,6 +95,10 @@ function googleChecks(s) {
       q: 'Did Proton drive the complaint against Google?',
       answer:
         'The funding link is documented. The records reviewed do not show that Proton directed this complaint.',
+      method:
+        'EPIC joined the Gemini complaint and named Proton as a donor. We compared their funding disclosures with the complaint date and Proton’s product launch.',
+      challenge:
+        'EPIC and Fairplay’s predecessor challenged YouTube in 2018 and Amazon in 2019, before the 2022 fundraiser.',
       gap: 'The amount and date of any separate 2025 gift are unknown. No instruction, grant condition or correspondence tying funding to this complaint was found in these records.',
       cards: [
         youtube,
@@ -138,6 +142,10 @@ function googleChecks(s) {
       q: 'Did EPIC single out Google?',
       answer:
         'EPIC also asked regulators to act against other companies. These records contradict the claim that it targeted only Google.',
+      method:
+        'We compared requests involving other chatbots and other children’s products to see whether EPIC raised similar concerns elsewhere.',
+      challenge:
+        'EPIC challenged OpenAI and Amazon before the Gemini letter. The Meta request came later.',
       gap: 'The cases involve different conduct. To test equal treatment, compare age groups, default settings, consent rules and remedies.',
       cards: [
         openai,
@@ -156,7 +164,11 @@ function googleChecks(s) {
     {
       q: 'Did the settlement amount to an admission?',
       answer: 'The proposed order separates payment from admission of the allegations.',
-      gap: 'The settlement language does not decide the truth of each allegation.',
+      method:
+        'We compared two sections of the same proposed order. Page 2 covers admissions and page 21 covers payment.',
+      challenge:
+        'The proposed penalty is payable to the Treasury. The admissions clause says Google neither admits nor denies the allegations, with specific exceptions.',
+      gap: 'A ruling on the facts or a specific admission would help resolve the underlying allegations.',
       cards: [
         evidenceCard(
           'The order limits what Google admits',
@@ -187,7 +199,11 @@ function articleChecks(s) {
     checks.push({
       q: 'What qualifies the claims in this story?',
       answer: 'These passages flag denials, disputes or limits stated in the report.',
-      gap: 'A denial is evidence of a disagreement. It does not establish which account is correct.',
+      method:
+        'We checked the available article text for statements that narrow or dispute a claim.',
+      challenge:
+        'The passages below show where the account is qualified. Check who is speaking and which claim each passage addresses.',
+      gap: 'An original document or an independent account could help resolve the disputed point.',
       cards: excerpts.map((x) =>
         evidenceCard(
           'Read the qualification',
@@ -235,10 +251,45 @@ function articleChecks(s) {
     checks.push({
       q: 'Does the relationship explain this coverage?',
       answer: 'Check who the record names, its date and what it actually covers.',
-      gap: 'Further evidence would be needed to connect a financial arrangement to editorial decisions.',
+      method:
+        'We compared the names in the article with its disclosures and indexed records for this publisher, then checked the dates where available.',
+      challenge: cards.some((c) => c.tag === 'Timing')
+        ? 'At least one record appeared after the story. It cannot establish an earlier arrangement.'
+        : cards.some((c) => c.tag === 'Indirect')
+          ? 'A group or project connection leaves the author’s role unclear.'
+          : 'The records below do not show who decided how to cover this story.',
+      gap: 'A contract naming this article, payment record or editorial correspondence could link the arrangement to coverage.',
       cards,
     });
   return checks;
+}
+function investigationDetails(check, expanded) {
+  const sources = new Map();
+  for (const card of check.cards) {
+    const url = new URL(card.url);
+    if (!['http:', 'https:'].includes(url.protocol)) continue;
+    const label = ['Public record', 'Later record'].includes(card.source)
+      ? card.source + ' · ' + url.hostname.replace(/^www\./, '')
+      : card.source;
+    sources.set(url.href, link(label, url.href));
+  }
+  return (
+    '<details class="howCheck"' +
+    (expanded ? ' open' : '') +
+    '><summary>How we investigated</summary>' +
+    '<h4>Why these sources</h4><p>' +
+    esc(check.method) +
+    '</p>' +
+    '<h4>What challenges the claim</h4><p>' +
+    esc(check.challenge) +
+    '</p>' +
+    '<h4>What’s still missing</h4><p>' +
+    esc(check.gap) +
+    '</p>' +
+    '<h4>Sources for this question</h4><ul>' +
+    [...sources.values()].map((source) => '<li>' + source + '</li>').join('') +
+    '</ul></details>'
+  );
 }
 function renderCounter(s) {
   const curated = googleEvent(s);
@@ -275,7 +326,9 @@ function renderCounter(s) {
     $('answer').innerHTML =
       '<p class="finding">' +
       esc(check.answer) +
-      '</p><div class="label">What the records show</div>' +
+      '</p>' +
+      investigationDetails(check, $('answer').querySelector('.howCheck')?.open) +
+      '<div class="label">What the records show</div>' +
       check.cards
         .map(
           (c, j) =>
@@ -289,8 +342,7 @@ function renderCounter(s) {
             esc(c.title) +
             ' <span>→</span></button>',
         )
-        .join('') +
-      '<details><summary>Learn more</summary><p>Each check addresses the question selected above. A different conclusion may require different evidence. Excerpts are selected automatically from phrases that signal a denial or qualification. Funding records alone do not establish motive.</p></details>';
+        .join('');
     function proof(j) {
       const c = check.cards[j];
       box
@@ -309,8 +361,6 @@ function renderCounter(s) {
         link(c.source, c.url) +
         '<h4>What this cannot tell us</h4><p>' +
         esc(c.limit) +
-        '</p><h4>Still open</h4><p>' +
-        esc(check.gap) +
         '</p>';
       box.querySelector('.inlineProof')?.remove();
       const inline = document.createElement('div');

@@ -40,6 +40,8 @@ Code MIT. The control leads in ownership.js are adapted from jonasfroeller, US M
 
 ## Article checks and reviewed counter-evidence
 
+**How we investigated** follows the selected question. It explains why the sources matter, what challenges the inference and what evidence is missing. Only the sources used for that question appear in the list. Separate page references in the same document are preserved. The live investigation shows the search activity for its own run. Financial disclosures alone cannot establish motive.
+
 The /#google-test and /#ap-test shortcuts leave live AI off to avoid automatic account usage. Open /#google-test to check the Yahoo Finance distribution of the Reuters Google settlement article. The app tries the live page first. If the exact indexed Yahoo article cannot be read, a labeled local summary is used. The first three questions in this case are editorial research, not findings produced by a live registry search. client/counter.js contains the checks, primary links, limitations and topic matcher. The complaints and funding questions concern a coalition in the wider event. The Financial ties tab separately checks the reporting organization and authors.
 
 For other stories, worker/subjects.mjs collects up to four short passages matching English denial or qualification phrases. client/counter.js also inspects named parties and dates of indexed disclosures. These rules cannot determine whether a denial is true, verify intent, or discover arbitrary new external evidence. Empty results indicate insufficient material. Tests run with node scripts/test.mjs and node client/test.js.

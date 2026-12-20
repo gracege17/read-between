@@ -49,3 +49,21 @@ assert(
     })[0]
     .cards.some((x) => x.tag === 'Timing'),
 );
+const [funding, competition, order] = questions.map((q) => ctx.investigationDetails(q, true));
+assert.match(funding, /How we investigated/);
+assert.match(funding, /details class="howCheck" open/);
+assert.match(funding, /Proton fundraiser/);
+assert.doesNotMatch(competition, /Proton fundraiser/);
+assert.match(competition, /OpenAI complaint/);
+assert.match(order, /#page=2"/);
+assert.match(order, /#page=21"/);
+assert.doesNotMatch(order, /OpenAI complaint/);
+const excerpts = ctx.articleChecks({
+  url: 'https://example.com/news',
+  notes: { qualifiers: ['Claim denied', 'A response is pending'] },
+})[0];
+const method = ctx.investigationDetails(excerpts, false);
+assert.equal(method.match(/href=/g).length, 1);
+assert.doesNotMatch(method, /Proton|undefined|class="howCheck" open/);
+assert.match(method, /article text/);
+assert.doesNotMatch(read('counter.js'), /Each check addresses the question selected above/);

@@ -124,7 +124,7 @@ async function beginDeep(s) {
   });
   const panel = $('liveReport');
   panel.innerHTML =
-    '<div class="label">AI investigation · Live web</div><div class="liveTop"><h2>Follow the evidence</h2><button id="stopDeep">Stop</button></div><div class="track"><i></i><i></i><i></i><i></i></div><p id="deepStatus" role="status">Starting research…</p><button id="reviewJump" hidden>See counter-evidence ↓</button><details id="trace"><summary>Learn more · Research activity</summary><p>Two separate rounds of web research. The second tests the first report. Findings are AI interpretations, including any links shown between parties.</p><ol id="queries"></ol></details><div id="passes"></div>';
+    '<div class="label">AI investigation · Live web</div><div class="liveTop"><h2>Follow the evidence</h2><button id="stopDeep">Stop</button></div><div class="track"><i></i><i></i><i></i><i></i></div><p id="deepStatus" role="status">Starting research…</p><button id="reviewJump" hidden>See counter-evidence ↓</button><details id="trace"><summary>How we investigated</summary><p>Search activity for this story</p><ol id="queries"></ol></details><div id="passes"></div>';
   $('liveProof').innerHTML =
     '<div class="label">Source evidence</div><h3>Waiting for records</h3><p>Results appear after each pass. You can explore the article while the search runs.</p>';
   const status = $('deepStatus'),

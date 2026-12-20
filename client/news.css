@@ -815,3 +815,23 @@ select {
     font-size: 14px;
   }
 }
+
+.howCheck {
+  margin: 0 0 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.howCheck h4 {
+  margin: 16px 0 4px;
+}
+.howCheck p {
+  margin: 0;
+  color: var(--mute);
+}
+.howCheck ul {
+  padding-left: 20px;
+  margin: 4px 0 0;
+}
+.howCheck li {
+  margin-top: 5px;
+}

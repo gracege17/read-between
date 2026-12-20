@@ -457,9 +457,16 @@ $('links').onkeydown = (e) => {
   }
 };
 $('method').onclick = () => {
-  $('heading').textContent = 'What we check';
+  $('heading').textContent = 'Methodology';
   $('content').innerHTML =
-    '<p>Deep investigation runs two live web research passes on your local Codex account. Turn it off for quick checks. The source checker compares short passages with publicly accessible pages. Review each original before relying on the AI interpretation.</p><p>Counter-evidence tests alternative explanations against available statements and records. The Google settlement example also uses hand-selected primary documents.</p><p>We identify names in English articles and compare them with the publisher and byline. The map combines article disclosures, selected public announcements and federal awards.</p><p>For the first subject and publisher we also check public indexes. Choose another subject or author under the map to investigate a different pair. Open Learn more for source coverage, search results and limitations.</p><p>Names can refer to different people. A relationship cannot establish motive or payment for coverage.</p><p>Public pages are requested from publishers. Search terms go to news feeds and the selected names are sent to the listed registries. Do not submit private information.</p>';
+    '<h3>Live research</h3><p>Two searches use your Codex quota. The first looks for original records and financial ties. The second looks for evidence that could change the conclusion. Matching a passage only confirms that the words appear on the page.</p>' +
+    '<h3>Article checks</h3><p>Each check tests one question. We automatically select excerpts with phrases that signal a denial or qualification. A denial tells us someone disputes a claim. The first three Google example questions use manually reviewed records.</p>' +
+    '<h3>Financial ties</h3><p>We compare names with disclosures, selected announcements and federal awards. A name match can refer to someone else. Funding alone cannot establish motive or payment for coverage. Choose a pair under Financial ties to check public indexes.</p>' +
+    '<h3>Privacy</h3><p>Use public links only. Article excerpts go to Codex during deep investigation. News feeds receive search terms and selected registries receive names.</p>' +
+    link(
+      'Full methodology and data sources',
+      'https://github.com/gracege17/read-between/blob/main/METHODOLOGY.md',
+    );
   $('modal').showModal();
 };
 

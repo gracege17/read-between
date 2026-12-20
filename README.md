@@ -33,7 +33,7 @@ Paste one public English news URL and press **Investigate**. Deep investigation 
 
 1. **Origins & interests** traces earlier decisions, the people behind them, potential beneficiaries, disclosures and the reporting itself.
 2. **Counter-evidence** runs a fresh search based on the first report. It checks dates, comparable cases and other explanations. Review **What remains unknown** for questions the evidence could not settle.
-3. Select a finding for its original link, any matched excerpt and limits. **Learn more** lists web activity. A matched excerpt only confirms the words appeared on the page.
+3. Select a finding for its original link, any matched excerpt and limits. **How we investigated** lists web activity. A matched excerpt only confirms the words appeared on the page.
 
 A run can take several minutes. Use **Stop** to cancel. The first report remains visible if the second pass fails. Opening a new story clears the previous investigation. The Node process handles one investigation at a time. The standalone worker bundle cannot invoke the CLI.
 
@@ -45,7 +45,7 @@ A run can take several minutes. Use **Stop** to cancel. The first report remains
 | **AP · UnitedHealthcare case** | Follow the wire credit and the executive appointment. These are separate background relationships. Neither establishes a payment to a journalist. |
 | **GPT-5 launch** | Switch between three selected reports. Check how the publisher, evidence and framing change. |
 
-On wide screens, select a section on the left, a record in the middle and its source on the right. Narrow screens show evidence inline. **Learn more** shows lookup results and limitations.
+On wide screens, select a section on the left, a record in the middle and its source on the right. Narrow screens show evidence inline. **How we investigated** explains the selected evidence check. In Financial ties, **Learn more** shows registry results and limitations.
 
 ## What is automated?
 
